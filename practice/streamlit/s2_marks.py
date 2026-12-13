@@ -17,13 +17,20 @@ st.title("📊 Marks Table")
 
 col1, col2, col3 = st.columns(3)
 maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
+physics = col2.number_input("Physics", min_value=0, max_value=100, value=80)
+chemistry =col3.number_input("Chemistry", min_value=0, max_value=100, value=80) 
+avg = (physics+chemistry+maths)/3
+st.metric("Average Marks", avg)
 
 # TODO 1: make two more number inputs: physics in col2, chemistry in col3.
 #   Hint: copy the maths line above, then change the variable name, the column and the label.
-
+data = {"Subject": ["Maths", "Physics", "Chemistry"], "Marks": [maths, physics, chemistry]}
+st.bar_chart(data, x="Subject", y="Marks", color="#800080")   
 # TODO 2: calculate the average of the three marks.
 #   Hint: add the three variables together, then divide by 3. Store it in a variable called average.
-
+if avg>75:
+    st.success("🏆 Distinction!")
+  
 # TODO 3: show the average with st.metric.
 #   Hint: st.metric("Average", ...). For 1 decimal place use the f-string f"{average:.1f}".
 
